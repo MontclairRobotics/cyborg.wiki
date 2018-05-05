@@ -1,10 +1,10 @@
 Like all FRC/FTC software, Cyborg has no direct interaction with motors themselves. Instead the software deals with the motor controllers and feedback devices (encoders, limit switches, etc.) While Cyborg can define a simple motor controller device which can be used directly by custom controllers, it is often better to organize motor controllers and feedback devices into structures that parallel the underlying robot structure. There are a number of classes designed to do exactly that. Looking at the hierarchy for a differential drivetrain we would have:
 
 CBDifferentialDriveController
-* CBDriveModule Lists for Left/Right
+* CBDriveModule 
 * * CBSpeedControllerArrayController
 * * * CBEncoder
-* * * CBSpeedController List
+* * * CBSpeedController
 
 From the bottom up we start with simple speed controllers (CBSpeedController). There are a variety of speed controller classes that can provide specialized functionality based on the type of controller. These individual classes wrap whatever functionality is required to communicate with the specific type of controller is being used. 
 In a drivetrain, there are often multiple motors working together as a unit, typically connected to a single gearbox. In this case the where multiple speed controllers are "ganged" to produce a single output which needs a single feedback device, we can organize them into a CBSpeedControllerArrayController. There are several classes which implement this functionality. Ironically it is the feedback device that determines the structure here, not the motors. If two motors were not physically connected and used two independent encoders, then the they would best be broken into two CBSpeedControllerArrayControllers even though each "array" would consist of a single motor. Each controller array controls a block of speed controllers and motors as if they are a single unit providing the same control signals to each motor. Controller arrays are useful in many applications unrelated to drivetrains are the standard high level motor control classes.
